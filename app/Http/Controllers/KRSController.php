@@ -102,50 +102,6 @@ class KRSController extends Controller
     }
 
     /**
-     * Cetak Laporan KRS per Semester.
-     */
-    public function print($id)
-    {
-        $krs = KRS::where('id', '=', $id)->with(['detail', 'mahasiswa', 'mahasiswa.dosen', 'mahasiswa.jurusan',
-            'detail.kelas', 'detail.kelas.dosen', 'detail.kelas.matakuliah'])->firstOrFail();
-
-        return view('krs.print', [
-            'krs' => $krs
-        ]);
-    }
-
-    /**
-     * Cetak Rekapitulasi Laporan Seluruh KRS / KRS Bimbingan.
-     */
-    public function printAll()
-    {
-        $user = \Illuminate\Support\Facades\Auth::user();
-        $query = KRS::with(['mahasiswa', 'mahasiswa.dosen', 'mahasiswa.jurusan', 'detail', 'detail.kelas', 'detail.kelas.matakuliah']);
-
-        if ($user && strtolower($user->role) === 'mahasiswa') {
-            if ($user->mahasiswa) {
-                $query->where('kode_mahasiswa', $user->mahasiswa->id);
-            } else {
-                $query->whereHas('mahasiswa', function ($q) use ($user) {
-                    $q->where('Fullname', $user->name);
-                });
-            }
-        } elseif ($user && strtolower($user->role) === 'dosen') {
-            $myDosen = $user->dosen ?? \App\Models\Dosen::where('Fullname', $user->name)->first();
-            if ($myDosen) {
-                $query->whereHas('mahasiswa', function ($q) use ($myDosen) {
-                    $q->where('kode_dosen', $myDosen->id);
-                });
-            }
-        }
-
-        return view('krs.print_all', [
-            'krsList' => $query->get(),
-            'user' => $user
-        ]);
-    }
-
-    /**
      * Show the form for editing the specified resource.
      */
     public function edit($id)

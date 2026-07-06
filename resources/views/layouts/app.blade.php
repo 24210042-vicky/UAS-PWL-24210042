@@ -203,10 +203,10 @@
                             <i class="bi bi-house-door me-1"></i> Dashboard
                         </a>
                     </li>
-                    @if (Auth::check() && strtolower(Auth::user()->role ?? '') === 'admin')
+                    @if (Auth::check() && in_array(strtolower(Auth::user()->role ?? ''), ['admin', 'dosen']))
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="bi bi-database me-1"></i> Master Data
+                            <i class="bi bi-database me-1"></i> {{ strtolower(Auth::user()->role ?? '') === 'admin' ? 'Master Data' : 'Data Akademik (Read-Only)' }}
                         </a>
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="{{ action([App\Http\Controllers\DosenController::class, 'index']) }}"><i class="bi bi-person-video3 me-2 text-muted"></i>Data Dosen</a></li>
@@ -214,9 +214,11 @@
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="{{ action([App\Http\Controllers\JurusanController::class, 'index']) }}"><i class="bi bi-building me-2 text-muted"></i>Data Jurusan</a></li>
                             <li><a class="dropdown-item" href="{{ action([App\Http\Controllers\MataKuliahController::class, 'index']) }}"><i class="bi bi-book me-2 text-muted"></i>Mata Kuliah</a></li>
-                            <li><a class="dropdown-item" href="{{ action([App\Http\Controllers\KelasController::class, 'index']) }}"><i class="bi bi-journal-bookmark-fill me-2 text-muted"></i>Kelas</a></li>
+                            <li><a class="dropdown-item" href="{{ action([App\Http\Controllers\KelasController::class, 'index']) }}"><i class="bi bi-journal-bookmark-fill me-2 text-muted"></i>Kelas & Jadwal</a></li>
+                            @if (strtolower(Auth::user()->role ?? '') === 'admin')
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="{{ action([App\Http\Controllers\UserController::class, 'index']) }}"><i class="bi bi-person-gear me-2 text-muted"></i>Data Pengguna</a></li>
+                            @endif
                         </ul>
                     </li>
                     @endif
@@ -226,13 +228,6 @@
                             <i class="bi bi-file-earmark-text me-1"></i> KRS
                         </a>
                     </li>
-                    @if (Auth::check() && in_array(strtolower(Auth::user()->role ?? ''), ['mahasiswa', 'dosen']))
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->is('kelas*') ? 'active' : '' }}" href="{{ action([App\Http\Controllers\KelasController::class, 'index']) }}">
-                            <i class="bi bi-calendar3 me-1"></i> Jadwal
-                        </a>
-                    </li>
-                    @endif
                 </ul>
                 
                 <ul class="navbar-nav ms-auto">

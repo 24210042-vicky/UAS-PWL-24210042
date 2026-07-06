@@ -146,12 +146,12 @@
                 <i class="bi bi-info-circle-fill fs-3 me-3"></i>
                 <div>
                     <h6 class="fw-bold mb-1">Portal Dosen Pembimbing Akademik (PA)</h6>
-                    <p class="mb-0 small">Anda dapat memeriksa, menyetujui, atau menolak pengajuan Kartu Rencana Studi (KRS) dari mahasiswa yang berada di bawah bimbingan Anda.</p>
+                    <p class="mb-0 small">Anda dapat memeriksa, menyetujui, atau menolak pengajuan Kartu Rencana Studi (KRS) dari mahasiswa bimbingan, serta melihat seluruh master data akademik secara Read-Only.</p>
                 </div>
             </div>
         </div>
 
-        <div class="row g-4">
+        <div class="row g-4 mb-4">
             <div class="col-md-6">
                 <div class="card-premium p-4 h-100 transition-hover" style="border-left: 5px solid #fd7e14;">
                     <div class="d-flex align-items-center justify-content-between">
@@ -180,13 +180,27 @@
                             </div>
                             <div>
                                 <h4 class="fw-bold mb-1">Jadwal Perkuliahan</h4>
-                                <p class="text-muted mb-0">Lihat jadwal kelas dan mata kuliah kampus</p>
+                                <p class="text-muted mb-0">Lihat jadwal mengajar & seluruh kelas kampus</p>
                             </div>
                         </div>
                         <a href="{{ action([App\Http\Controllers\KelasController::class, 'index']) }}" class="btn btn-outline-primary fw-bold px-4 rounded-pill">
                             Lihat <i class="bi bi-arrow-right ms-1"></i>
                         </a>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-premium p-4 shadow-sm" style="border-top: 4px solid #17a2b8;">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                <div>
+                    <h5 class="fw-bold text-dark mb-1"><i class="bi bi-database-check me-2 text-info"></i>Master Data Akademik (Read-Only)</h5>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ action([App\Http\Controllers\DosenController::class, 'index']) }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3"><i class="bi bi-person-video3 me-1"></i> Data Dosen</a>
+                    <a href="{{ action([App\Http\Controllers\MahasiswaController::class, 'index']) }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3"><i class="bi bi-people me-1"></i> Data Mahasiswa</a>
+                    <a href="{{ action([App\Http\Controllers\JurusanController::class, 'index']) }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3"><i class="bi bi-building me-1"></i> Data Jurusan</a>
+                    <a href="{{ action([App\Http\Controllers\MataKuliahController::class, 'index']) }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3"><i class="bi bi-book me-1"></i> Mata Kuliah</a>
                 </div>
             </div>
         </div>
@@ -204,39 +218,20 @@
         </div>
 
         <div class="row g-4">
-            <div class="col-md-6">
+            <div class="col-md-12">
                 <div class="card-premium p-4 h-100 transition-hover" style="border-left: 5px solid #198754;">
-                    <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
                         <div class="d-flex align-items-center">
                             <div class="bg-success bg-opacity-10 rounded p-3 me-3">
                                 <i class="bi bi-file-earmark-plus-fill fs-1 text-success"></i>
                             </div>
                             <div>
                                 <h4 class="fw-bold mb-1">Pengajuan & Riwayat KRS</h4>
-                                <p class="text-muted mb-0">Isi rencana studi & cetak bukti registrasi</p>
+                                <p class="text-muted mb-0">Isi rencana studi & lihat jadwal kelas yang disetujui oleh Dosen Pembimbing Akademik</p>
                             </div>
                         </div>
-                        <a href="{{ action([App\Http\Controllers\KRSController::class, 'index']) }}" class="btn btn-success fw-bold px-4 rounded-pill shadow-sm">
-                            Masuk <i class="bi bi-arrow-right ms-1"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6">
-                <div class="card-premium p-4 h-100 transition-hover" style="border-left: 5px solid #0dcaf0;">
-                    <div class="d-flex align-items-center justify-content-between">
-                        <div class="d-flex align-items-center">
-                            <div class="bg-info bg-opacity-10 rounded p-3 me-3">
-                                <i class="bi bi-calendar3 fs-1 text-info"></i>
-                            </div>
-                            <div>
-                                <h4 class="fw-bold mb-1">Jadwal Kelas Ditawarkan</h4>
-                                <p class="text-muted mb-0">Lihat kuota kursi & jam perkuliahan</p>
-                            </div>
-                        </div>
-                        <a href="{{ action([App\Http\Controllers\KelasController::class, 'index']) }}" class="btn btn-outline-info text-info fw-bold px-4 rounded-pill">
-                            Lihat <i class="bi bi-arrow-right ms-1"></i>
+                        <a href="{{ action([App\Http\Controllers\KRSController::class, 'index']) }}" class="btn btn-success fw-bold px-4 py-2 rounded-pill shadow-sm">
+                            Masuk ke Modul KRS <i class="bi bi-arrow-right ms-1"></i>
                         </a>
                     </div>
                 </div>

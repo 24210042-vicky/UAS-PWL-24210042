@@ -97,12 +97,59 @@
                     </tr>
                     @endforeach
                     
-                    @if(count($myKelas) == 0)
+    @if(count($myKelas) == 0)
                     <tr>
                         <td colspan="6" class="text-center py-5 text-muted">
                             <i class="bi bi-calendar-x fs-1 d-block mb-2 text-secondary"></i>
                             <h6 class="fw-bold text-dark">Belum Ada Jadwal Mengajar</h6>
                             <p class="small mb-0">Belum ada kelas yang dialokasikan dengan nama Anda sebagai dosen pengampu pada semester ini.</p>
+                        </td>
+                    </tr>
+                    @endif
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- TAMPILAN SELURUH DATA KELAS (READ-ONLY MASTER DATA) -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2 mt-5">
+        <div>
+            <h4 class="fw-bold text-dark mb-0"><i class="bi bi-journal-bookmark-fill text-info me-2"></i>Seluruh Daftar Kelas (Master Data Admin)</h4>
+            <p class="text-muted small mb-0">Daftar lengkap seluruh kelas perkuliahan yang diinput oleh Admin kampus (Akses Read-Only).</p>
+        </div>
+        <span class="badge bg-info text-dark px-3 py-2 fs-6 shadow-sm"><i class="bi bi-list-check me-1"></i> Total: {{ count($kelas) }} Kelas</span>
+    </div>
+
+    <div class="card-premium shadow-sm mb-5" style="border-top: 4px solid #0dcaf0;">
+        <div class="table-responsive">
+            <table class="table table-premium mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th width="5%">No</th>
+                        <th width="12%">Kode Kelas</th>
+                        <th width="28%">Mata Kuliah</th>
+                        <th width="22%">Dosen Pengampu</th>
+                        <th width="13%">Ruang</th>
+                        <th width="20%">Hari & Jam</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($kelas as $index => $k)
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td><span class="badge bg-info text-dark fw-bold px-2 py-1">{{ $k->kode_kelas }}</span></td>
+                        <td class="fw-bold text-dark">{{ $k->mataKuliah->Nama_Mata_Kuliah ?? '-' }}</td>
+                        <td><i class="bi bi-person text-muted me-1"></i> {{ $k->dosen->Fullname ?? '-' }}</td>
+                        <td><span class="badge bg-light text-dark border px-2 py-1">{{ $k->ruang_kelas }}</span></td>
+                        <td class="fw-bold text-primary"><i class="bi bi-clock me-1"></i> {{ $k->hari }}, {{ $k->jam }}</td>
+                    </tr>
+                    @endforeach
+                    
+                    @if(count($kelas) == 0)
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                            Belum ada data jadwal kelas diinput oleh Admin.
                         </td>
                     </tr>
                     @endif
